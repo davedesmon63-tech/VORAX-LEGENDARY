@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kroah Maëva Karlyne ❤️</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        height: 100vh;
+        overflow: hidden;
+        background: radial-gradient(circle at center, #65002d, #000);
+        font-family: Georgia, serif;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .cinema {
+        position: absolute;
+        inset: 0;
+        background: black;
+        animation: fadeOut 3s 1s forwards;
+        z-index: 5;
+    }
+    @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+
+    .photo {
+        width: 300px;
+        height: 420px;
+        object-fit: cover;
+        border-radius: 30px;
+        box-shadow: 0 0 20px #ff4da6, 0 0 70px red;
+        animation: zoom 12s infinite alternate, apparition 4s;
+        z-index: 2;
+    }
+    @keyframes zoom { from { transform: scale(1); } to { transform: scale(1.12); } }
+    @keyframes apparition { from { opacity: 0; filter: blur(30px); } to { opacity: 1; filter: blur(0); } }
+
+    .message {
+        position: absolute;
+        bottom: 40px;
+        width: 90%;
+        max-width: 700px;
+        text-align: center;
+        font-size: 22px;
+        line-height: 1.8;
+        text-shadow: 0 0 10px pink, 0 0 30px red;
+        animation: apparaitre 6s infinite;
+        z-index: 2;
+    }
+    @keyframes apparaitre {
+        0% { opacity: 0; transform: translateY(30px); }
+        20%, 80% { opacity: 1; transform: translateY(0); }
+        100% { opacity: 0; }
+    }
+
+    .star { position: absolute; color: white; font-size: 15px; animation: tomber 6s linear infinite; }
+    @keyframes tomber { from { transform: translateY(-10vh); opacity: 1; } to { transform: translateY(110vh); opacity: 0; } }
+
+    .heart { position: absolute; font-size: 35px; animation: monter 9s linear infinite; }
+    @keyframes monter { from { bottom: -10vh; opacity: 1; } to { bottom: 110vh; opacity: 0; } }
+
+    #playBtn {
+        position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        padding: 18px 35px; background: linear-gradient(45deg, #ff4da6, #ff0055); 
+        border: none; border-radius: 30px; color: white; font-size: 20px; 
+        cursor: pointer; z-index: 10; box-shadow: 0 0 25px #ff4da6;
+        animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{transform: translate(-50%, -50%) scale(1);} 50%{transform: translate(-50%, -50%) scale(1.1);} }
+</style>
+</head>
+<body>
+
+<button id="playBtn">▶ LANCER LE FILM</button>
+<div class="cinema"></div>
+
+<img class="photo" src="IMG-20260711-WA0169.jpg" alt="Maëva">
+
+<div class="message">
+    Kroah Maëva Karlyne ❤️<br><br>
+    Dans ce monde rempli de bruit, il existe des âmes rares...<br>
+    Des âmes qui éclairent, qui apaisent, qui donnent envie d'y croire.<br>
+    Toi, tu es de celles-là ✨<br><br>
+    Cette petite création est pour toi.<br>
+    Parce que tu mérites un film à ton nom.<br>
+    Parce que certaines rencontres méritent d'être gravées 💍
+</div>
+
+<script>
+    // Coeurs
+    for(let i=0; i<40; i++) {
+        let coeur = document.createElement("div");
+        coeur.className = "heart";
+        coeur.innerHTML = "❤️";
+        coeur.style.left = Math.random() * 100 + "%";
+        coeur.style.animationDelay = Math.random() * 6 + "s";
+        document.body.appendChild(coeur);
+    }
+    // Étoiles
+    for(let i=0; i<50; i++) {
+        let star = document.createElement("div");
+        star.className = "star";
+        star.innerHTML = "✦";
+        star.style.left = Math.random() * 100 + "%";
+        star.style.animationDelay = Math.random() * 6 + "s";
+        document.body.appendChild(star);
+    }
+
+    // Voix au clic
+    document.getElementById('playBtn').onclick = () => {
+        document.getElementById('playBtn').style.display = 'none';
+        let voix = new SpeechSynthesisUtterance(
+            "Kroah Maëva Karlyne. Dans ce monde rempli de bruit, il existe des âmes rares. Des âmes qui éclairent, qui apaisent. Toi, tu es de celles-là. Ce petit film a été créé spécialement pour toi. Parce que tu mérites qu'on prenne le temps de te dire à quel point tu es importante."
+        );
+        voix.lang = "fr-FR";
+        voix.rate = 0.8;
+        voix.pitch = 1.2;
+        voix.volume = 1;
+        speechSynthesis.speak(voix);
+    };
+</script>
+</body>
+</html>
